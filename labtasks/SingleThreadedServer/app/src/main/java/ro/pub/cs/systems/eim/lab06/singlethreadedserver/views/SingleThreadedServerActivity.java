@@ -11,13 +11,14 @@ import ro.pub.cs.systems.eim.lab06.singlethreadedserver.R;
 import ro.pub.cs.systems.eim.lab06.singlethreadedserver.general.Constants;
 import ro.pub.cs.systems.eim.lab06.singlethreadedserver.network.ServerThread;
 
-public class SingleThreadedServerActivity extends AppCompatActivity {
+// AppCompatActiviti -> pentru UI
+public class SingleThreadedServerActivity extends AppCompatActivity { // codul pentru UI
 
-    private EditText serverTextEditText;
+    private EditText serverTextEditText; // caseta text
 
-    private ServerThread serverThread;
+    private ServerThread serverThread; // threadul
 
-    private ServerTextContentWatcher serverTextContentWatcher = new ServerTextContentWatcher();
+    private ServerTextContentWatcher serverTextContentWatcher = new ServerTextContentWatcher(); // obiectul care asculta schimbarile din EditText
     private class ServerTextContentWatcher implements TextWatcher {
 
         @Override
@@ -27,7 +28,7 @@ public class SingleThreadedServerActivity extends AppCompatActivity {
         public void onTextChanged(CharSequence charSequence, int start, int before, int count) {
             Log.v(Constants.TAG, "Text changed in edit text: " + charSequence.toString());
             if (Constants.SERVER_START.equals(charSequence.toString())) {
-                serverThread = new ServerThread(serverTextEditText);
+                serverThread = new ServerThread(serverTextEditText); // trimite toata caseta text
                 serverThread.startServer();
                 Log.v(Constants.TAG, "Starting server...");
             }
@@ -46,11 +47,18 @@ public class SingleThreadedServerActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_single_threaded_server);
 
-        serverTextEditText = (EditText)findViewById(R.id.server_text_edit_text);
+        serverTextEditText = (EditText)findViewById(R.id.server_text_edit_text); // ia textul din caseta
         serverTextEditText.addTextChangedListener(serverTextContentWatcher);
     }
 
     // TODO exercise 5b
     // overwrite method onDestroy() in order to stop the serverThread on it
     // only if it has been initialized before
+    protected void onDestroy() {
+        if (serverThread != null) {
+            serverThread.stopServer(); // il opresc ca sa nu am erori
+        }
+        super.onDestroy();
+        Log.v(Constants.TAG, "A intrat in onDestroy!!!!!!!!!!!!");
+    }
 }

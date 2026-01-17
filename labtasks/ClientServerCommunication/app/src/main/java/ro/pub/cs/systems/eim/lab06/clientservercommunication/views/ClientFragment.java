@@ -23,18 +23,20 @@ public class ClientFragment extends Fragment {
 
         @Override
         public void onClick(View view) {
-            ClientAsyncTask clientAsyncTask = new ClientAsyncTask(serverMessageTextView);
+            ClientAsyncTask clientAsyncTask = new ClientAsyncTask(serverMessageTextView); // trimit tot textView-ul
             clientAsyncTask.execute(serverAddressEditText.getText().toString(), serverPortEditText.getText().toString());
+            // porneste taskul si ii da parametrii -> adresa + port
         }
     }
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup parent, Bundle state) {
         return inflater.inflate(R.layout.fragment_client, parent, false);
+        // este metoda care creeaza ui ul fragmentului -> este la fel in ambele fargmente
     }
 
     @Override
-    public void onActivityCreated(Bundle state) {
+    public void onActivityCreated(Bundle state) { // ia valorile din ui
         super.onActivityCreated(state);
 
         serverAddressEditText = (EditText)getActivity().findViewById(R.id.server_address_edit_text);

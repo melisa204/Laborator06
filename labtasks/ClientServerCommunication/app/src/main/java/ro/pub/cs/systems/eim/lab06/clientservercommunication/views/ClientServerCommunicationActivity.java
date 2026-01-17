@@ -14,11 +14,11 @@ public class ClientServerCommunicationActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_client_server_communication);
 
-        FragmentManager fragmentManager = getFragmentManager();
-        FragmentTransaction fragmentTransaction = fragmentManager.beginTransaction();
-        fragmentTransaction.add(R.id.server_frame_layout, new ServerFragment());
-        fragmentTransaction.add(R.id.client_frame_layout, new ClientFragment());
-        fragmentTransaction.commit();
+        FragmentManager fragmentManager = getFragmentManager(); // managerul care știe să adauge/scoată/înlocuiască fragmente în UI
+        FragmentTransaction fragmentTransaction = fragmentManager.beginTransaction(); // începi o operație de modificare a structurii UI
+        fragmentTransaction.add(R.id.server_frame_layout, new ServerFragment()); // partea de ui de server
+        fragmentTransaction.add(R.id.client_frame_layout, new ClientFragment()); // partea de ui de client
+        fragmentTransaction.commit(); // aplica schimbarile
 
     }
 }

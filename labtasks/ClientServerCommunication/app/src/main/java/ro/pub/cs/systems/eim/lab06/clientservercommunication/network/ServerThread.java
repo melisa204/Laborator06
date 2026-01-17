@@ -30,7 +30,9 @@ public class ServerThread extends Thread {
     public void stopServer() {
         isRunning = false;
         try {
-            serverSocket.close();
+            if (serverSocket != null) {
+                serverSocket.close();
+            }
         } catch (IOException ioException) {
             Log.e(Constants.TAG, "An exception has occurred: " + ioException.getMessage());
             if (Constants.DEBUG) {
@@ -52,9 +54,11 @@ public class ServerThread extends Thread {
                 }
             }
         } catch (IOException ioException) {
-            Log.e(Constants.TAG, "An exception has occurred: " + ioException.getMessage());
-            if (Constants.DEBUG) {
-                ioException.printStackTrace();
+            if (isRunning) { // doar dacă NU e stop intenționat
+                Log.e(Constants.TAG, "An exception has occurred: " + ioException.getMessage());
+                if (Constants.DEBUG) ioException.printStackTrace();
+            } else {
+                Log.v(Constants.TAG, "Server stopped (accept interrupted)");
             }
         }
     }

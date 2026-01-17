@@ -48,14 +48,17 @@ public class ServerFragment extends Fragment {
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup parent, Bundle state) {
         return inflater.inflate(R.layout.fragment_server, parent, false);
+        // este metoda care creeaza ui ul fragmentului -> este la fel in ambele fragmente
     }
 
     @Override
-    public void onActivityCreated(Bundle state) {
+    public void onActivityCreated(Bundle state) { // ia valorile din ui
         super.onActivityCreated(state);
 
         serverEditText = (EditText)getActivity().findViewById(R.id.server_text_edit_text);
-        serverEditText.addTextChangedListener(serverTextContentWatcher);
+        serverEditText.addTextChangedListener(serverTextContentWatcher); // asa se foloseste pentru modificarile din editText!!!
+
+        // se apeleaza dupa ce activitatea exista si view urile au fost create -> acum e safe sa luam valorile
     }
 
     @Override
